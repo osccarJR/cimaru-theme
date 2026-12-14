@@ -15,3 +15,20 @@ test('desktop and mobile windows get the scene', async $ => {
     await ui.unmount()
   }
 })
+
+test("another plugin's backdrop is left alone", async ($, on) => {
+  on('ui.render', ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>engine</Text>
+  })
+
+  const ui = await $.ui.mount({
+    ...BACKDROP,
+    props: { ...BACKDROP.props, plugin: 'theme-examples', scene: 'duck-pond' },
+    surface: 'desktop',
+  })
+
+  expect(await ui.find({ type: 'Svg' })).toBe(undefined)
+  await ui.unmount()
+})

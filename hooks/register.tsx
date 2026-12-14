@@ -3,6 +3,7 @@ import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 import { SCENE } from './scene'
 
+const PLUGIN = 'cimaru-theme'
 const COMMAND = 'cimaru'
 const OFF_KEY = 'isOff'
 
@@ -100,7 +101,8 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    if (e.surface !== 'desktop' && e.surface !== 'mobile') {
+    // Every plugin's backdrop comes through here: draw this one's alone.
+    if (e.props.plugin !== PLUGIN || (e.surface !== 'desktop' && e.surface !== 'mobile')) {
       return next(e)
     }
 
