@@ -1,0 +1,11 @@
+{
+  "name": "cimaru",
+  "owner": { "name": "CIMARU" },
+  "plugins": [
+    {
+      "name": "cimaru-theme",
+      "source": "./",
+      "description": "Tema de CIMARU para Claude Code, en claro y oscuro."
+    }
+  ]
+}
